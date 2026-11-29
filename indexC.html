@@ -1,0 +1,238 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Cynthia ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Georgia, serif;
+    background: linear-gradient(145deg, #ffe0eb, #f8b9d0, #e9a9c5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+    padding: 20px;
+    color: #613447;
+}
+
+.container {
+    width: 100%;
+    max-width: 430px;
+    background: rgba(255,255,255,0.78);
+    border: 1px solid rgba(255,255,255,0.8);
+    border-radius: 25px;
+    padding: 35px 25px;
+    text-align: center;
+    box-shadow: 0 15px 45px rgba(120,40,75,0.18);
+    position: relative;
+    z-index: 2;
+    animation: aparecer 1.2s ease;
+}
+
+@keyframes aparecer {
+    from { opacity: 0; transform: translateY(25px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.heart {
+    font-size: 55px;
+    margin-bottom: 15px;
+    animation: pulsar 1.5s infinite;
+}
+
+@keyframes pulsar {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+}
+
+h1 {
+    font-size: 34px;
+    margin-bottom: 12px;
+    color: #a83e68;
+}
+
+.subtitle {
+    font-size: 15px;
+    color: #966477;
+    margin-bottom: 25px;
+    font-style: italic;
+}
+
+.line {
+    width: 65px;
+    height: 2px;
+    background: #d783a5;
+    margin: 20px auto;
+}
+
+.message {
+    font-size: 17px;
+    line-height: 1.8;
+    margin: 20px 0;
+    color: #654354;
+}
+
+button {
+    border: none;
+    padding: 14px 27px;
+    border-radius: 30px;
+    background: linear-gradient(120deg, #d65d8c, #a83e68);
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(168,62,104,0.25);
+    transition: .3s;
+    font-family: Georgia, serif;
+}
+
+button:hover {
+    transform: scale(1.06);
+}
+
+#surpresa {
+    display: none;
+    margin-top: 25px;
+    animation: aparecer 1s ease;
+}
+
+.poema {
+    background: #fff1f6;
+    padding: 22px 15px;
+    border-radius: 18px;
+    color: #29202a;
+    font-size: 16px;
+    line-height: 1.9;
+    white-space: pre-line;
+    box-shadow: inset 0 0 12px #f5d8e4;
+}
+
+.assinatura {
+    margin-top: 18px;
+    color: #a83e68;
+    font-style: italic;
+}
+
+.footer {
+    font-size: 12px;
+    margin-top: 25px;
+    color: #a17b8b;
+}
+
+.floating {
+    position: fixed;
+    bottom: -30px;
+    animation: subir linear forwards;
+    pointer-events: none;
+    z-index: 1;
+}
+
+@keyframes subir {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="heart">❤️</div>
+
+    <h1>Para Cynthia</h1>
+
+    <p class="subtitle">
+        Algumas pessoas merecem pequenas surpresas...
+    </p>
+
+    <div class="line"></div>
+
+    <p class="message">
+        Cynthia, preparei este pequeno cantinho
+        para deixar registrado algo especial.
+        Às vezes, palavras simples conseguem
+        transmitir sentimentos muito bonitos.
+    </p>
+
+    <button onclick="abrirSurpresa()">
+        Tenho uma surpresa para você ✨
+    </button>
+
+    <div id="surpresa">
+
+        <div class="line"></div>
+
+        <h2 style="margin-bottom:18px;color:#a83e68;">
+            Um pequeno poema 🌷
+        </h2>
+
+        <div class="poema">
+Cynthia,
+
+Existem pessoas que chegam
+e tornam o dia mais bonito,
+como uma estrela que aparece
+mesmo em um céu infinito.
+
+Que nunca te faltem motivos
+para sorrir e acreditar,
+pois o mundo fica mais bonito
+quando você decide brilhar.
+
+        </div>
+
+        <div class="assinatura">
+            Com carinho, Joandson ❤️
+        </div>
+
+    </div>
+
+    <div class="footer">
+        Feito especialmente para você.
+    </div>
+
+</div>
+
+<script>
+function abrirSurpresa() {
+    const surpresa = document.getElementById("surpresa");
+
+    surpresa.style.display = "block";
+
+    document.querySelector("button").style.display = "none";
+
+    for (let i = 0; i < 25; i++) {
+        setTimeout(criarCoracao, i * 100);
+    }
+}
+
+function criarCoracao() {
+    const coracao = document.createElement("div");
+
+    coracao.className = "floating";
+    coracao.innerHTML = ["❤️", "💕", "💗", "🌸"][Math.floor(Math.random()*4)];
+
+    coracao.style.left = Math.random() * 100 + "vw";
+    coracao.style.fontSize = (15 + Math.random() * 20) + "px";
+    coracao.style.animationDuration = (3 + Math.random() * 4) + "s";
+
+    document.body.appendChild(coracao);
+
+    setTimeout(() => coracao.remove(), 7000);
+}
+</script>
+
+</body>
+</html>
